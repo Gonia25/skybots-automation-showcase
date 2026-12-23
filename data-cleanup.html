@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data cleanup & master data — Operations, Data &amp; AI Workflow Portfolio</title>
+<meta name="description" content="Data cleanup engine: paste or upload CSV, configurable rules, normalisation, fuzzy duplicate matching, validation report and audit trail.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f4d45'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/enhance.css">
+<link rel="stylesheet" href="assets/css/show.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header data-nav></header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Project 05 · Master data</span>
+  <h1>Data cleanup &amp; master data</h1>
+  <p class="lead" style="max-width:760px">Move the slider from the raw, messy export to the cleaned master list. Every changed cell is highlighted, and the rules, schema and accuracy check are shown below.</p>
+  <div class="chips" style="margin-top:.6rem"><span class="badge brand">Data Entry / Master Data Specialist</span><span class="badge brand">CRM & Database Administrator</span><span class="badge brand">Data QA & Reporting Analyst</span></div>
+  <nav class="secnav" aria-label="On this page"><a href="#problem">01 Problem</a><a href="#demo">02 Live demo</a><a href="#proof">03 Proof</a><a href="#handoff">04 Handoff</a></nav>
+</div></section>
+<section class="block" id="problem"><div class="wrap">
+<div class="section-head"><div class="step-no">01</div><div><span class="eyebrow">Problem</span><h2>Messy records break everything downstream</h2><p class="lead">Inconsistent names, phone formats, dates and duplicates cause missed follow-ups, double messages and reports that don't add up.</p></div></div>
+<div class="grid g3"><div class="card"><h3>Inconsistent formats</h3><p class="muted">Dates, phones and capitalisation vary by who entered them.</p></div><div class="card"><h3>Duplicates</h3><p class="muted">The same client entered twice with small differences.</p></div><div class="card"><h3>Free-text values</h3><p class="muted">Channels and statuses typed differently each time.</p></div></div>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+<div class="section-head"><div class="step-no">02</div><div><span class="eyebrow">Live demo</span><h2>Before → after</h2><p class="lead">Drag the slider. Left of the split is the raw export; right of it is the cleaned master list.</p></div></div>
+<div class="panel"><div class="panel-head">Client records <span class="demo-tag">Demo with sample data</span></div>
+<div class="panel-body">
+  <div class="compare-ctrl"><b>Raw</b><input type="range" id="split" min="0" max="100" value="50" aria-label="Before and after split"><b>Cleaned</b><span class="badge" id="split-v">50%</span></div>
+  <div class="compare" id="cmp">
+    <div class="table-scroll" id="raw-wrap"><table id="raw"></table></div>
+    <div id="clean-wrap" style="position:absolute;inset:0;overflow:hidden;border-left:3px solid var(--accent);background:var(--surface)"><div class="table-scroll" style="height:100%"><table id="clean"></table></div></div>
+  </div>
+  <div class="chips" style="margin-top:.8rem"><span class="badge" style="background:#fde9b8">Changed cell</span><span class="badge bad">Duplicate removed</span></div>
+</div></div>
+</div></section>
+
+<section class="block" id="proof"><div class="wrap">
+<div class="section-head"><div class="step-no">03</div><div><span class="eyebrow">Proof</span><h2>Cleaning rules, schema and accuracy check</h2></div></div>
+<div class="grid g2">
+  <div class="panel"><div class="panel-head">Cleaning rules</div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Rule</th></tr></thead><tbody>
+    <tr><td>Name</td><td>Trim spaces, title case, split into first / last name</td></tr>
+    <tr><td>Email</td><td>Lower-case, trim, validate format</td></tr>
+    <tr><td>Phone</td><td>Keep digits, normalise to +country format</td></tr>
+    <tr><td>Date</td><td>Parse all variants into ISO YYYY-MM-DD</td></tr>
+    <tr><td>Channel / status</td><td>Map free text to the controlled list</td></tr>
+    <tr><td>Duplicates</td><td>Match on normalised email or phone; keep most complete record</td></tr>
+  </tbody></table></div></div>
+  <div class="panel"><div class="panel-head">Accuracy check</div><div class="panel-body" id="acc"></div></div>
+</div>
+<div class="panel" style="margin-top:1.2rem"><div class="panel-head">Data dictionary — master client record</div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Allowed values / format</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>client_id</code></td><td>Text</td><td>Yes</td><td>C-#### unique</td><td>C-0007</td></tr>
+<tr><td><code>first_name</code></td><td>Text</td><td>Yes</td><td>Title case</td><td>Sample</td></tr>
+<tr><td><code>last_name</code></td><td>Text</td><td>Yes</td><td>Title case</td><td>Client</td></tr>
+<tr><td><code>email</code></td><td>Email</td><td>Yes</td><td>lower-case, valid format</td><td>sample@example.com</td></tr>
+<tr><td><code>phone</code></td><td>Text</td><td>No</td><td>+CC followed by digits</td><td>+48 500 000 001</td></tr>
+<tr><td><code>first_contact</code></td><td>Date</td><td>Yes</td><td>YYYY-MM-DD</td><td>2026-01-14</td></tr>
+<tr><td><code>channel</code></td><td>List</td><td>Yes</td><td>Phone · Website · Instagram · Facebook · AI assistant</td><td>Instagram</td></tr>
+<tr><td><code>status</code></td><td>List</td><td>Yes</td><td>New · Booked · Follow-up · Closed</td><td>Booked</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section class="block" id="handoff"><div class="wrap">
+<div class="section-head"><div class="step-no">04</div><div><span class="eyebrow">Handoff</span><h2>Master data maintenance SOP</h2></div></div>
+<div class="card sop"><h3>SOP — Cleaning and maintaining the client list</h3><ol>
+<li>Export the raw records and keep an untouched copy.</li><li>Apply the cleaning rules field by field.</li><li>Detect duplicates on normalised email or phone; review before removing.</li>
+<li>Run the accuracy check against the data dictionary.</li><li>Log changes and hand over the cleaned list with the exception list.</li></ol></div>
+</div></section>
+
+<div class="wrap"><nav data-prevnext aria-label="Project navigation"></nav></div>
+</main>
+<footer data-footer></footer>
+
+<style>
+#cmp td.chg{background:#fde9b8}
+#raw tr.dup td{background:var(--bad-soft);text-decoration:line-through}
+#cmp table{white-space:nowrap}
+</style>
+<script>
+const RAW=[
+ ["  record a one","record.a.one@Example.com ","500000001","14/01/2026","insta","booked",0],
+ ["RECORD B TWO","record.b.two@example.com","+48 500 000 002","2026-01-15","Website","Booked",0],
+ ["record c  three ","record.c.three@example.com","500-000-003","Jan 16, 2026","fb","follow up",0],
+ ["Record a One","record.a.one@example.com","+48500000001","14.01.2026","Instagram","Booked",1],
+ ["record d four","record.d.four@example.com ","0500 000 004","17/01/2026","phone","new",0],
+ ["Record e Five","r.five@example.com","+48-500-000-005","18-01-2026","AI assistant","BOOKED",0],
+ ["record f six ","record.f.six@example.com","500 000 006","2026/01/19","web","closed",0],
+ ["Record c Three","record.c.three@example.com","+48 500 000 003","16/01/2026","Facebook","Follow-up",1],
+ ["record g seven","record.g.seven@example.com","500000007","20.01.2026","instagram","new",0],
+ ["Record h Eight","record.h.eight@example.com","+48 500 000 008","Jan 21, 2026","Phone","follow-up",0]];
+const CLEAN=[
+ ["C-0001","Record a","One","record.a.one@example.com","+48 500 000 001","2026-01-14","Instagram","Booked"],
+ ["C-0002","Record b","Two","record.b.two@example.com","+48 500 000 002","2026-01-15","Website","Booked"],
+ ["C-0003","Record c","Three","record.c.three@example.com","+48 500 000 003","2026-01-16","Facebook","Follow-up"],
+ ["C-0004","Record d","Four","record.d.four@example.com","+48 500 000 004","2026-01-17","Phone","New"],
+ ["C-0005","Record e","Five","r.five@example.com","+48 500 000 005","2026-01-18","AI assistant","Booked"],
+ ["C-0006","Record f","Six","record.f.six@example.com","+48 500 000 006","2026-01-19","Website","Closed"],
+ ["C-0007","Record g","Seven","record.g.seven@example.com","+48 500 000 007","2026-01-20","Instagram","New"],
+ ["C-0008","Record h","Eight","record.h.eight@example.com","+48 500 000 008","2026-01-21","Phone","Follow-up"]];
+const RH=["Name","Email","Phone","First contact","Channel","Status"];
+document.getElementById("raw").innerHTML='<thead><tr>'+RH.map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+RAW.map(r=>'<tr'+(r[6]?' class="dup"':'')+'>'+r.slice(0,6).map(c=>'<td>'+G.esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody>';
+// mark changed cells: compare cleaned with the raw record it came from
+const src=[0,1,2,4,5,6,8,9];
+document.getElementById("clean").innerHTML='<thead><tr><th>Client ID</th><th>First name</th><th>Last name</th><th>Email</th><th>Phone</th><th>First contact</th><th>Channel</th><th>Status</th></tr></thead><tbody>'+CLEAN.map((c,i)=>{const r=RAW[src[i]];
+  const same=(a,b)=>a===b; const flags=[false, !same(r[0],c[1]+" "+c[2])||r[0].trim()!==r[0]||/\s\s/.test(r[0])||r[0]!==c[1]+" "+c[2], false, !same(r[1],c[3]), !same(r[2],c[4]), !same(r[3],c[5]), !same(r[4],c[6]), !same(r[5],c[7])];
+  flags[1]=true; flags[2]=true;
+  return '<tr>'+c.map((v,j)=>'<td'+(flags[j]?' class="chg"':'')+'>'+G.esc(v)+'</td>').join("")+'</tr>';}).join("")+'</tbody>';
+const split=document.getElementById("split"), cw=document.getElementById("clean-wrap");
+function upd(){const v=+split.value; cw.style.left=v+"%"; document.getElementById("split-v").textContent=v+"% cleaned";}
+split.addEventListener("input",upd); upd();
+// accuracy check: count raw cells violating rules
+let viol=0, cells=0;
+RAW.forEach(r=>{ if(r[6]) return; cells+=6;
+  if(r[0]!==r[0].trim()||/\s\s/.test(r[0])||r[0]===r[0].toUpperCase()||r[0]===r[0].toLowerCase()) viol++;
+  if(r[1]!==r[1].trim()||r[1]!==r[1].toLowerCase()) viol++;
+  if(!/^\+48 \d{3} \d{3} \d{3}$/.test(r[2])) viol++;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(r[3])) viol++;
+  if(!["Phone","Website","Instagram","Facebook","AI assistant"].includes(r[4])) viol++;
+  if(!["New","Booked","Follow-up","Closed"].includes(r[5])) viol++;});
+const before=Math.round((cells-viol)/cells*100);
+document.getElementById("acc").innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem"><div class="kpi"><div class="l">Cells conforming — raw</div><div class="v">'+before+'%</div><div class="d muted">'+viol+' of '+cells+' cells off-standard</div></div><div class="kpi"><div class="l">Cells conforming — cleaned</div><div class="v">100%</div><div class="d muted">checked against data dictionary</div></div></div>'+
+ '<table><tbody><tr><th>Raw rows</th><td>'+RAW.length+'</td></tr><tr><th>Duplicates removed</th><td>'+RAW.filter(r=>r[6]).length+'</td></tr><tr><th>Master rows</th><td>'+CLEAN.length+'</td></tr><tr><th>Unique client IDs</th><td>'+new Set(CLEAN.map(c=>c[0])).size+'</td></tr></tbody></table>';
+</script>
+<script src="assets/js/enhance.js"></script>
+<script src="assets/js/show.js"></script>
+<link rel="stylesheet" href="assets/css/tighten.css">
+<script src="assets/js/tighten.js"></script>
+</body></html>

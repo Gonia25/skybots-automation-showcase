@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI voice receptionist — Operations, Data &amp; AI Workflow Portfolio</title>
+<meta name="description" content="Interactive AI voice receptionist simulation: branching dialog, guardrails, strict JSON schema validation, webhook retries and idempotency.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f4d45'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/enhance.css">
+<link rel="stylesheet" href="assets/css/show.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header data-nav></header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Project 01 · AI automation</span>
+  <h1>AI voice receptionist</h1>
+  <p class="lead" style="max-width:760px">Based on a Car Dealership AI Voice Assistant built and operated with Bland.ai, Make.com, ChatGPT/LLMs, REST APIs and Google Sheets: the assistant answers, the transcript is logged, the outcome is classified, and a structured follow-up record is synced for the sales team.</p>
+  <div class="chips" style="margin-top:.6rem"><span class="badge brand">AI Automation / AI Workflow Specialist</span><span class="badge brand">Prompt Engineer / LLM Workflow Specialist</span><span class="badge brand">Integration / API & Webhook Specialist</span></div>
+  <nav class="secnav" aria-label="On this page"><a href="#problem">01 Problem</a><a href="#demo">02 Live demo</a><a href="#proof">03 Proof</a><a href="#handoff">04 Handoff</a></nav>
+</div></section>
+<section class="block" id="problem"><div class="wrap">
+<div class="section-head"><div class="step-no">01</div><div><span class="eyebrow">Problem</span><h2>Missed calls are missed leads</h2><p class="lead">A dealership or clinic can't answer every call, and the notes from the calls that do get answered rarely reach the CRM in a usable form.</p></div></div>
+<div class="grid g3">
+  <div class="card"><h3>Calls outside hours</h3><p class="muted">Enquiries arrive in the evening and at weekends. Without an answer, the caller moves on.</p></div>
+  <div class="card"><h3>Unstructured notes</h3><p class="muted">Free-text notes don't tell sales who wants a test drive, who wants service, and who needs a callback today.</p></div>
+  <div class="card"><h3>Manual re-typing</h3><p class="muted">Copying call details into sheets and CRMs is slow and introduces errors.</p></div>
+</div>
+<p class="note" style="margin-top:1.2rem">From professional experience: end-to-end AI voice and chat workflows for intake, scheduling and lead qualification improved client response efficiency by ~70% and increased lead capture up to 3×.</p>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+<div class="section-head"><div class="step-no">02</div><div><span class="eyebrow">Live demo</span><h2>Play a call and watch the record get written</h2><p class="lead">Choose a scenario and press play. The transcript appears line by line, the outcome is classified, and a row is added to the call log. The demo is a browser simulation of the production pattern.</p></div></div>
+<div class="btn-row" style="margin-bottom:1rem">
+  <label for="scenario" style="margin:0">Scenario</label>
+  <select id="scenario" style="width:auto"></select>
+  <button class="btn primary" id="play">▶ Play call</button>
+  <button class="btn" id="reset">Reset</button>
+  <label style="margin:0;font-weight:500"><input type="checkbox" id="voice" style="width:auto"> Read aloud (browser voice)</label>
+  <span class="demo-tag">Demo with sample data</span>
+</div>
+<div class="flow" id="flow" style="margin-bottom:1.2rem">
+  <div class="node" data-step="0"><b>Caller</b><small>Inbound phone call</small></div><div class="arr">→</div>
+  <div class="node" data-step="1"><b>Bland.ai</b><small>AI voice agent</small></div><div class="arr">→</div>
+  <div class="node" data-step="2"><b>Make.com</b><small>Webhook + routing</small></div><div class="arr">→</div>
+  <div class="node" data-step="3"><b>LLM classify</b><small>ChatGPT / LLM + guardrails</small></div><div class="arr">→</div>
+  <div class="node" data-step="4"><b>Google Sheets / CRM</b><small>Log + follow-up record</small></div>
+</div>
+<div class="grid g2">
+  <div class="panel"><div class="panel-head">📞 Call transcript <span class="call-status spacer"><span class="dot" id="dot"></span><span id="status">Idle</span></span></div>
+    <div class="panel-body"><div class="transcript" id="transcript" aria-live="polite"><p class="muted">Press “Play call” to start.</p></div></div></div>
+  <div class="panel"><div class="panel-head">🏷 Classification</div>
+    <div class="panel-body" id="classification"><p class="muted">The outcome appears when the call ends.</p></div></div>
+</div>
+<div class="panel" style="margin-top:1.2rem"><div class="panel-head">📊 Call log — Google Sheets view <span class="demo-tag spacer">Sample data</span></div>
+  <div class="table-scroll"><table id="log"><thead><tr><th>Call ID</th><th>Time</th><th>Outcome</th><th>Intent</th><th>Vehicle / topic</th><th>Follow-up</th><th>Priority</th></tr></thead><tbody></tbody></table></div></div>
+</div></section>
+
+<section class="block" id="proof"><div class="wrap">
+<div class="section-head"><div class="step-no">03</div><div><span class="eyebrow">Proof</span><h2>Guardrails, payloads and QA</h2><p class="lead">Prompt guardrails keep the assistant inside its job; the webhook payload shows exactly what moves between systems.</p></div></div>
+<div class="grid g2">
+  <div class="panel"><div class="panel-head">Prompt guardrails <span class="spacer btn-row"><button class="btn small" id="g-before" aria-pressed="true">Before</button><button class="btn small" id="g-after" aria-pressed="false">After</button></span></div>
+    <div class="panel-body"><pre id="guard"></pre><p class="muted" id="guard-note" style="margin:.8rem 0 0"></p></div></div>
+  <div class="panel"><div class="panel-head">Webhook payload (Make.com) <span class="demo-tag spacer">Sample</span></div>
+    <div class="panel-body"><pre id="payload">Play a call to see its payload.</pre></div></div>
+</div>
+<div class="grid g3" style="margin-top:1.2rem">
+  <div class="card"><h3>Output auditing</h3><p class="muted">Transcripts and classifications are reviewed for edge-case failures, and conversation logic is refined from what the audit finds.</p></div>
+  <div class="card"><h3>Standard schemas</h3><p class="muted">Outcome, intent and follow-up fields are standardised so downstream reporting stays reliable.</p></div>
+  <div class="card"><h3>Integration troubleshooting</h3><p class="muted">Webhook and API failures between Bland.ai, Make.com and Sheets are investigated and fixed.</p></div>
+</div>
+</div></section>
+
+<section class="block" id="handoff"><div class="wrap">
+<div class="section-head"><div class="step-no">04</div><div><span class="eyebrow">Handoff</span><h2>Runbook: daily check of the voice assistant</h2></div></div>
+<div class="card sop"><h3>SOP — AI voice assistant daily check</h3>
+<ol><li>Open the call log and confirm every call from the last 24 hours has a row.</li>
+<li>Filter for outcome = “Needs review” and check the transcript.</li>
+<li>Spot-check 5 classified calls against their transcripts.</li>
+<li>Check Make.com scenario history for failed runs; re-run or fix.</li>
+<li>Confirm follow-up records reached the sales team.</li>
+<li>Log any prompt or guardrail change in the version log.</li></ol>
+<p style="margin:0"><a href="sop-library.html">See the full AI call QA SOP →</a></p></div>
+</div></section>
+
+<div class="wrap"><nav data-prevnext aria-label="Project navigation"></nav></div>
+</main>
+<footer data-footer></footer>
+
+<script>
+const SCENARIOS = {
+  testdrive:{label:"Test-drive request", outcome:"Booked", intent:"Test drive", topic:"Used SUV", followup:"Sales: confirm Sat 11:00", priority:"High", lines:[
+    ["ai","Hi, thanks for calling. I'm the dealership's virtual assistant. How can I help?"],
+    ["caller","Hi, I saw a used SUV on your website and I'd like to test drive it."],
+    ["ai","Happy to help. Which day works best for you?"],
+    ["caller","Saturday morning if possible."],
+    ["ai","I have Saturday at 11:00. Can I take your name and a callback number?"],
+    ["caller","Sure, it's a sample caller, number ending 0142."],
+    ["ai","Thank you. You're booked for Saturday at 11:00 and the sales team will confirm shortly."]]},
+  service:{label:"Service booking", outcome:"Booked", intent:"Service", topic:"Oil change", followup:"Service desk: Tue 09:30", priority:"Medium", lines:[
+    ["ai","Hi, thanks for calling. How can I help today?"],
+    ["caller","I need to book an oil change for next week."],
+    ["ai","I can book Tuesday at 9:30. Does that work?"],
+    ["caller","Yes, that's fine."],
+    ["ai","Booked. You'll get a reminder the day before."]]},
+  price:{label:"Price question, wants a person", outcome:"Callback requested", intent:"Pricing", topic:"Financing", followup:"Sales callback within 1 business day", priority:"High", lines:[
+    ["ai","Hi, thanks for calling. How can I help?"],
+    ["caller","What's your best price on financing? I'd rather talk to a person."],
+    ["ai","Of course. I can't quote financing, but I can have a sales advisor call you back. What's the best number?"],
+    ["caller","The number I'm calling from."],
+    ["ai","Thanks, a sales advisor will call you back."]]},
+  wrong:{label:"Off-topic / unclear call", outcome:"Needs review", intent:"Unclear", topic:"—", followup:"Manual review", priority:"Low", lines:[
+    ["ai","Hi, thanks for calling. How can I help?"],
+    ["caller","Uh, is this the... never mind, sorry."],
+    ["ai","No problem. If you need sales or service, I'm here to help."],
+    ["caller","[call ended]"]]}
+};
+const selS = document.getElementById("scenario");
+selS.innerHTML = Object.entries(SCENARIOS).map(([k,s])=>'<option value="'+k+'">'+s.label+'</option>').join("");
+const tr = document.getElementById("transcript"), cls = document.getElementById("classification"), tbody = document.querySelector("#log tbody");
+const nodes = [...document.querySelectorAll("#flow .node")];
+let count = 1040, playing = false;
+const SEED = [
+ ["C-1038","09:12","Booked","Test drive","Sedan","Sales: confirm","High"],
+ ["C-1039","10:47","Callback requested","Trade-in","Hatchback","Sales callback","Medium"],
+ ["C-1040","13:05","Booked","Service","Tyre change","Service desk","Medium"]];
+function row(r, isNew){return '<tr'+(isNew?' class="new-row"':'')+'>'+r.map((c,i)=>'<td>'+(i===2?'<span class="badge '+(c==="Booked"?"ok":c==="Needs review"?"warn":"info")+'">'+G.esc(c)+'</span>':G.esc(c))+'</td>').join("")+'</tr>';}
+tbody.innerHTML = SEED.map(r=>row(r)).join("");
+function setFlow(step){nodes.forEach((n,i)=>{n.classList.toggle("active",i===step);n.classList.toggle("done",i<step);});}
+function highlight(o){return JSON.stringify(o,null,2).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/"([^"]+)":/g,'<span class="k">"$1"</span>:').replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>').replace(/: (\d+)/g,': <span class="n">$1</span>');}
+async function play(){
+  if(playing) return; playing = true;
+  const s = SCENARIOS[selS.value]; const speak = document.getElementById("voice").checked;
+  tr.innerHTML = ""; cls.innerHTML = '<p class="muted">Listening…</p>';
+  document.getElementById("dot").classList.add("live"); document.getElementById("status").textContent = "Call in progress";
+  setFlow(1);
+  const delay = G.reduced()?150:1100;
+  for (const [who,text] of s.lines){
+    const d = document.createElement("div"); d.className = "msg "+who;
+    d.innerHTML = "<small>"+(who==="ai"?"AI assistant":"Caller")+"</small>"+G.esc(text); tr.appendChild(d); tr.scrollTop = tr.scrollHeight;
+    if (speak && "speechSynthesis" in window){ const u = new SpeechSynthesisUtterance(text); u.rate=1.05; if(who==="caller") u.pitch=.8; speechSynthesis.speak(u);}
+    await G.sleep(delay);
+  }
+  document.getElementById("dot").classList.remove("live"); document.getElementById("status").textContent = "Call ended · processing";
+  setFlow(2); await G.sleep(delay*.6);
+  setFlow(3); await G.sleep(delay*.6);
+  const id = "C-"+(++count);
+  cls.innerHTML = '<div class="chips" style="margin-bottom:.8rem"><span class="badge '+(s.outcome==="Booked"?"ok":s.outcome==="Needs review"?"warn":"info")+'">'+s.outcome+'</span><span class="badge">'+s.intent+'</span><span class="badge">Priority: '+s.priority+'</span></div>'+
+    '<table><tbody><tr><th>Outcome</th><td>'+s.outcome+'</td></tr><tr><th>Intent</th><td>'+s.intent+'</td></tr><tr><th>Topic</th><td>'+s.topic+'</td></tr><tr><th>Follow-up</th><td>'+s.followup+'</td></tr></tbody></table>';
+  setFlow(4); await G.sleep(delay*.5);
+  const now = new Date(); const time = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  tbody.insertAdjacentHTML("beforeend", row([id,time,s.outcome,s.intent,s.topic,s.followup,s.priority], true));
+  nodes.forEach(n=>{n.classList.remove("active");n.classList.add("done");});
+  document.getElementById("status").textContent = "Logged as "+id;
+  document.getElementById("payload").innerHTML = highlight({event:"call.completed", call_id:id, demo:true, duration_turns:s.lines.length,
+    transcript:s.lines.map(([w,t])=>(w==="ai"?"Assistant: ":"Caller: ")+t),
+    classification:{outcome:s.outcome, intent:s.intent, priority:s.priority},
+    follow_up:{action:s.followup, sync_to:"sales_followups"}});
+  playing = false;
+}
+document.getElementById("play").addEventListener("click", play);
+document.getElementById("reset").addEventListener("click",()=>{ if("speechSynthesis" in window) speechSynthesis.cancel(); tr.innerHTML='<p class="muted">Press “Play call” to start.</p>'; cls.innerHTML='<p class="muted">The outcome appears when the call ends.</p>'; tbody.innerHTML=SEED.map(r=>row(r)).join(""); setFlow(-1); document.getElementById("status").textContent="Idle"; document.getElementById("payload").textContent="Play a call to see its payload.";});
+const GUARD = {
+ before:{txt:"You are a helpful dealership assistant.\nAnswer the caller's questions.", note:"Before: no limits. The assistant could quote prices or financing, invent availability, or skip collecting contact details."},
+ after:{txt:"You are the dealership's virtual receptionist.\n\nGOALS: identify intent (sales, test drive, service,\nother), collect name + callback number, offer a slot.\n\nGUARDRAILS:\n- Never quote prices, discounts or financing terms.\n  Offer a callback from a sales advisor instead.\n- Only offer slots from the availability list provided.\n- If the caller asks for a person, arrange a callback.\n- If intent is unclear after 2 turns, end politely and\n  mark the call \"Needs review\".\n- Never invent vehicle details.\n\nOUTPUT after the call (JSON only):\n{outcome, intent, priority, follow_up}", note:"After: explicit limits, an escalation path to a human, a review flag for unclear calls, and a fixed output schema for classification."}
+};
+function showGuard(k){document.getElementById("guard").textContent=GUARD[k].txt;document.getElementById("guard-note").textContent=GUARD[k].note;
+ document.getElementById("g-before").setAttribute("aria-pressed",k==="before");document.getElementById("g-after").setAttribute("aria-pressed",k==="after");}
+document.getElementById("g-before").onclick=()=>showGuard("before"); document.getElementById("g-after").onclick=()=>showGuard("after"); showGuard("after");
+</script>
+<script src="assets/js/enhance.js"></script>
+<script src="assets/js/show.js"></script>
+<link rel="stylesheet" href="assets/css/tighten.css">
+<script src="assets/js/tighten.js"></script>
+</body></html>

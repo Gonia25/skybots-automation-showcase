@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations, Data &amp; AI Workflow Portfolio — Capability Showcase</title>
+<meta name="description" content="Capability showcase: working demos of AI voice automation, intake and scheduling, operations dashboards, billing, data cleanup and SOPs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f4d45'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/enhance.css">
+<link rel="stylesheet" href="assets/css/show.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header data-nav></header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Operations, Data &amp; AI Workflow Specialist</span>
+      <h1>I build the workflow, run it, check the data, and write the SOP.</h1>
+      <p class="lead">A showcase of what I build and operate: end-to-end AI voice and chat automation for SMB clients, backed by nearly 3 years supervising daily clinic operations for 50+ clients a day. Each project below is a working system that can be tried directly, rather than a description of one.</p>
+      <div class="btn-row" style="margin-top:1.4rem">
+        <a class="btn primary" href="#roles">Role map →</a>
+        <a class="btn" href="voice-receptionist.html">AI receptionist demo</a>
+        <a class="btn" href="about.html">Approach &amp; capabilities</a>
+      </div>
+    </div>
+    <div class="kpis" style="grid-template-columns:1fr 1fr">
+      <div class="kpi"><div class="v">~70%</div><div class="l">client response-efficiency gain from AI intake &amp; scheduling workflows</div></div>
+      <div class="kpi"><div class="v">up to 3×</div><div class="l">lead capture</div></div>
+      <div class="kpi"><div class="v">50+</div><div class="l">clinic clients per day, 10+ person team supervised</div></div>
+      <div class="kpi"><div class="v">4+</div><div class="l">years in operations &amp; AI automation</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="roles">
+  <div class="wrap">
+    <span class="eyebrow">Role map</span>
+    <h2>Twelve role titles, six working projects</h2>
+    <p class="lead">The work covers the operation end to end. Selecting a title highlights the project that demonstrates it.</p>
+    <div class="chips" id="role-chips" role="group" aria-label="Filter by role title"></div>
+    <div class="grid g3" id="project-cards" style="margin-top:1.6rem"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow">How each project page works</span>
+    <h2>Four sections, one scroll</h2>
+    <div class="grid g4">
+      <div class="card"><div class="step-no">01</div><h3>Problem</h3><p class="muted">The operational problem and why it costs time or leads.</p></div>
+      <div class="card"><div class="step-no">02</div><h3>Live demo</h3><p class="muted">A system you can run in the browser, on clearly labelled sample data.</p></div>
+      <div class="card"><div class="step-no">03</div><h3>Proof</h3><p class="muted">Data, QA checks and results behind the demo.</p></div>
+      <div class="card"><div class="step-no">04</div><h3>Handoff</h3><p class="muted">The SOP or documentation so someone else can run it.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><nav data-prevnext aria-label="Project navigation"></nav></div>
+</main>
+<footer data-footer></footer>
+
+<script>
+const PROJECTS = [
+  {href:"voice-receptionist.html", title:"AI voice receptionist", desc:"Simulated call playback, outcome classification, the row written to the sheet, flow diagram, guardrails and webhook payload.", roles:[0,9,10], tag:"Car Dealership AI Voice Assistant pattern"},
+  {href:"intake-scheduling.html", title:"Intake & scheduling", desc:"Working intake form, calendar booking, confirmation and reminder sequence, record landing in a CRM view.", roles:[3,5,1], tag:"Interactive form"},
+  {href:"ops-dashboard.html", title:"Operations KPI dashboard", desc:"Filterable sample clinic data, charts, pivot-style table, XLOOKUP lookup and data QA checks.", roles:[6,7,1], tag:"Interactive dashboard"},
+  {href:"billing-tracker.html", title:"Billing & invoice tracker", desc:"Invoice log with automatic overdue flags, reminder sequence, days-to-paid and a month-end checklist.", roles:[4,1], tag:"Interactive log"},
+  {href:"data-cleanup.html", title:"Data cleanup & master data", desc:"Before/after comparison of a messy dataset, cleaning rules, schema and data dictionary, accuracy check.", roles:[2,5,6], tag:"Before / after"},
+  {href:"sop-library.html", title:"SOP library & onboarding", desc:"Process map, three SOPs (intake, AI call QA, client onboarding), onboarding checklist and version log.", roles:[8,11,1], tag:"Documentation"}
+];
+const ROLES = ["AI Automation / AI Workflow Specialist","Operations Specialist","Data Entry / Master Data Specialist","Scheduling & Intake Administrator","Billing & Invoice Administrator","CRM & Database Administrator","Data QA & Reporting Analyst","Excel / Google Sheets Reporting Analyst","SOP / Process Documentation Specialist","Prompt Engineer / LLM Workflow Specialist","Integration / API & Webhook Specialist","Client Onboarding / Account Coordinator"];
+let sel = null;
+const chips = document.getElementById("role-chips"), cards = document.getElementById("project-cards");
+function render(){
+  chips.innerHTML = '<button class="chip" aria-pressed="'+(sel===null)+'" data-r="all">All roles</button>' + ROLES.map((r,i)=>'<button class="chip" aria-pressed="'+(sel===i)+'" data-r="'+i+'">'+r+'</button>').join("");
+  cards.innerHTML = PROJECTS.map(p=>{
+    const match = sel===null || p.roles.includes(sel);
+    return '<article class="card" style="'+(match?'':'opacity:.35')+'"><span class="badge">'+p.tag+'</span><h3 style="margin-top:.6rem"><a href="'+p.href+'">'+p.title+'</a></h3><p class="muted">'+p.desc+'</p><div class="chips">'+p.roles.map(r=>'<span class="badge '+(r===sel?'brand':'')+'">'+ROLES[r]+'</span>').join("")+'</div><p style="margin:.9rem 0 0"><a class="btn small" href="'+p.href+'">Open project →</a></p></article>';
+  }).join("");
+}
+chips.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;sel = b.dataset.r==="all"?null:(sel===+b.dataset.r?null:+b.dataset.r);render();});
+render();
+</script>
+<script src="assets/js/enhance.js"></script>
+<script src="assets/js/show.js"></script>
+<link rel="stylesheet" href="assets/css/tighten.css">
+<script src="assets/js/tighten.js"></script>
+</body></html>

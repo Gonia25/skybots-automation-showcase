@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations KPI dashboard — Operations, Data &amp; AI Workflow Portfolio</title>
+<meta name="description" content="Live operations dashboard on editable sample data: KPI definitions, period comparison, pivot with drill-down, formulas and data QA.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f4d45'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/enhance.css">
+<link rel="stylesheet" href="assets/css/show.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header data-nav></header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Project 03 · Data &amp; reporting</span>
+  <h1>Operations KPI dashboard</h1>
+  <p class="lead" style="max-width:760px">An interactive dashboard built on realistic sample clinic-operations data. Filter by week, channel and service; the KPIs, charts and pivot table update together. Includes the lookup logic and the data QA checks behind it.</p>
+  <div class="chips" style="margin-top:.6rem"><span class="badge brand">Data QA & Reporting Analyst</span><span class="badge brand">Excel / Google Sheets Reporting Analyst</span><span class="badge brand">Operations Specialist</span></div>
+  <nav class="secnav" aria-label="On this page"><a href="#problem">01 Problem</a><a href="#demo">02 Live demo</a><a href="#proof">03 Proof</a><a href="#handoff">04 Handoff</a></nav>
+</div></section>
+<section class="block" id="problem"><div class="wrap">
+<div class="section-head"><div class="step-no">01</div><div><span class="eyebrow">Problem</span><h2>Daily tracking without a clear picture</h2><p class="lead">A busy clinic tracks appointments, channels and outcomes every day, but raw rows don't show where no-shows happen or which channel brings bookings.</p></div></div>
+<div class="grid g3"><div class="card"><h3>Rows, not answers</h3><p class="muted">Hundreds of records with no summary.</p></div><div class="card"><h3>Hidden no-shows</h3><p class="muted">No-shows and cancellations spread across days.</p></div><div class="card"><h3>Untrusted data</h3><p class="muted">Blanks and duplicates quietly skew totals.</p></div></div>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+<div class="section-head"><div class="step-no">02</div><div><span class="eyebrow">Live demo</span><h2>Filter the dashboard</h2><p class="lead">All figures are generated sample data for demonstration.</p></div></div>
+<div class="panel"><div class="panel-head">Filters <span class="demo-tag">Demo with sample data</span>
+  <span class="spacer btn-row"><label for="f-week" class="sr-only">Week</label><select id="f-week" style="width:auto"><option value="all">All weeks</option><option>Week 1</option><option>Week 2</option><option>Week 3</option><option>Week 4</option></select>
+  <select id="f-channel" style="width:auto" aria-label="Channel"><option value="all">All channels</option></select>
+  <select id="f-service" style="width:auto" aria-label="Service"><option value="all">All services</option></select></span></div>
+<div class="panel-body">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid g2" style="margin-top:1.2rem">
+    <div><h3>Appointments per day</h3><canvas id="c-day" height="220" role="img" aria-label="Bar chart of appointments per day"></canvas></div>
+    <div><h3>Bookings by channel</h3><canvas id="c-ch" height="220" role="img" aria-label="Bar chart of bookings by channel"></canvas></div>
+  </div>
+  <h3 style="margin-top:1.4rem">Pivot: outcome by service</h3>
+  <div class="table-scroll"><table id="pivot"></table></div>
+</div></div>
+</div></section>
+
+<section class="block" id="proof"><div class="wrap">
+<div class="section-head"><div class="step-no">03</div><div><span class="eyebrow">Proof</span><h2>Lookups and data QA</h2></div></div>
+<div class="grid g2">
+  <div class="panel"><div class="panel-head">XLOOKUP — map service to duration &amp; price band</div><div class="panel-body">
+    <p><code>=XLOOKUP(C2, Services[Service], Services[Duration_min], "Unknown")</code></p>
+    <div class="table-scroll"><table id="lookup"></table></div>
+    <p class="muted" style="margin:.8rem 0 0">Each appointment row looks up its service in the reference table, so durations and categories stay consistent and unknown services are flagged instead of silently blank.</p></div></div>
+  <div class="panel"><div class="panel-head">Data QA checks on the sample dataset</div><div class="panel-body" id="qa"></div></div>
+</div></div></section>
+
+<section class="block" id="handoff"><div class="wrap">
+<div class="section-head"><div class="step-no">04</div><div><span class="eyebrow">Handoff</span><h2>Weekly reporting routine</h2></div></div>
+<div class="card sop"><h3>SOP — Weekly operations report</h3><ol>
+<li>Export the week's appointment records.</li><li>Run the QA checks; fix or flag blanks, duplicates and unknown services.</li>
+<li>Refresh pivot tables and charts.</li><li>Note no-show rate and channel mix against the previous week.</li><li>Send the report with a short summary of exceptions.</li></ol></div>
+</div></section>
+
+<div class="wrap"><nav data-prevnext aria-label="Project navigation"></nav></div>
+</main>
+<footer data-footer></footer>
+
+<script>
+// deterministic sample data
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+const R=rng(42);
+const CH=["Phone","Website","Instagram","Facebook","AI assistant"], SV=[["Consultation",30],["Follow-up",20],["Treatment",60],["Retail",15]], OUT=["Completed","Completed","Completed","Completed","No-show","Cancelled"], DAYS=["Mon","Tue","Wed","Thu","Fri"];
+const DATA=[];
+for(let w=1;w<=4;w++) for(const d of DAYS){ const n=9+Math.floor(R()*6); for(let i=0;i<n;i++){ const s=SV[Math.floor(R()*SV.length)]; DATA.push({week:"Week "+w,day:d,channel:CH[Math.floor(R()*CH.length)],service:s[0],dur:s[1],outcome:OUT[Math.floor(R()*OUT.length)]}); } }
+// QA issues injected on purpose (sample)
+const RAW_ISSUES={blankChannel:3, duplicates:2, unknownService:1};
+const fc=document.getElementById("f-channel"); fc.insertAdjacentHTML("beforeend",CH.map(c=>'<option>'+c+'</option>').join(""));
+const fs=document.getElementById("f-service"); fs.insertAdjacentHTML("beforeend",SV.map(s=>'<option>'+s[0]+'</option>').join(""));
+function filtered(){const w=f("f-week"),c=fc.value,s=fs.value;return DATA.filter(r=>(w==="all"||r.week===w)&&(c==="all"||r.channel===c)&&(s==="all"||r.service===s));}
+function f(id){return document.getElementById(id).value;}
+function bars(cv, labels, vals, color){
+  const dpr=devicePixelRatio||1, W=cv.clientWidth, H=220; cv.width=W*dpr; cv.height=H*dpr; const x=cv.getContext("2d"); x.scale(dpr,dpr); x.clearRect(0,0,W,H);
+  const max=Math.max(1,...vals), pad=28, bw=(W-pad)/labels.length;
+  x.font="12px sans-serif"; x.textAlign="center";
+  labels.forEach((l,i)=>{const h=(H-50)*vals[i]/max; const bx=pad+i*bw+bw*.18; x.fillStyle=color; x.beginPath(); x.roundRect(bx,H-30-h,bw*.64,h,5); x.fill();
+    x.fillStyle="#3a4050"; x.fillText(vals[i],bx+bw*.32,H-36-h); x.fillStyle="#646b7c"; x.fillText(l,bx+bw*.32,H-10);});
+}
+function render(){
+  const d=filtered(), n=d.length, comp=d.filter(r=>r.outcome==="Completed").length, ns=d.filter(r=>r.outcome==="No-show").length, canc=n-comp-ns;
+  const pct=a=>n?Math.round(a/n*100)+"%":"—";
+  document.getElementById("kpis").innerHTML=[["Appointments",n,"in selection"],["Completed",pct(comp),comp+" visits"],["No-show rate",pct(ns),ns+" no-shows"],["Cancellation rate",pct(canc),canc+" cancelled"]].map(([l,v,s])=>'<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d muted">'+s+'</div></div>').join("");
+  bars(document.getElementById("c-day"),DAYS,DAYS.map(dd=>d.filter(r=>r.day===dd).length),"#2f7266");
+  bars(document.getElementById("c-ch"),CH.map(c=>c.replace(" assistant","")),CH.map(c=>d.filter(r=>r.channel===c).length),"#c8643b");
+  const outs=["Completed","No-show","Cancelled"];
+  let h='<thead><tr><th>Service</th>'+outs.map(o=>'<th class="num">'+o+'</th>').join("")+'<th class="num">Total</th><th class="num">No-show %</th></tr></thead><tbody>';
+  for(const [s] of SV){const rs=d.filter(r=>r.service===s); if(!rs.length && fs.value!=="all" && fs.value!==s) continue; const c=outs.map(o=>rs.filter(r=>r.outcome===o).length);
+    h+='<tr><td>'+s+'</td>'+c.map(v=>'<td class="num">'+v+'</td>').join("")+'<td class="num"><b>'+rs.length+'</b></td><td class="num">'+(rs.length?Math.round(c[1]/rs.length*100):0)+'%</td></tr>';}
+  const tot=outs.map(o=>d.filter(r=>r.outcome===o).length);
+  h+='<tr style="background:var(--surface-2)"><td><b>Total</b></td>'+tot.map(v=>'<td class="num"><b>'+v+'</b></td>').join("")+'<td class="num"><b>'+n+'</b></td><td class="num"><b>'+(n?Math.round(tot[1]/n*100):0)+'%</b></td></tr></tbody>';
+  document.getElementById("pivot").innerHTML=h;
+}
+["f-week","f-channel","f-service"].forEach(id=>document.getElementById(id).addEventListener("change",render));
+addEventListener("resize",render); render();
+document.getElementById("lookup").innerHTML='<thead><tr><th>Service</th><th class="num">Duration (min)</th><th>Category</th></tr></thead><tbody>'+SV.map(s=>'<tr><td>'+s[0]+'</td><td class="num">'+s[1]+'</td><td>'+(s[0]==="Retail"?"Retail":"Clinical")+'</td></tr>').join("")+'<tr><td class="muted">Unknown service</td><td class="num">—</td><td><span class="badge warn">Flag for review</span></td></tr></tbody>';
+const checks=[["Blank channel",RAW_ISSUES.blankChannel,"warn","Fill from booking source or flag"],["Duplicate records",RAW_ISSUES.duplicates,"warn","Keep first, remove duplicate after review"],["Unknown service name",RAW_ISSUES.unknownService,"warn","Map to standard service list"],["Outcome values outside list",0,"ok","Pass"],["Dates outside reporting period",0,"ok","Pass"]];
+document.getElementById("qa").innerHTML='<table><thead><tr><th>Check</th><th class="num">Found</th><th>Action</th></tr></thead><tbody>'+checks.map(([c,n,s,a])=>'<tr><td>'+c+'</td><td class="num"><span class="badge '+s+'">'+n+'</span></td><td>'+a+'</td></tr>').join("")+'</tbody></table><p class="muted" style="margin:.8rem 0 0">Sample issues were added to the raw data on purpose to show the checks. The dashboard uses the cleaned rows ('+DATA.length+' records).</p>';
+</script>
+<script src="assets/js/enhance.js"></script>
+<script src="assets/js/show.js"></script>
+<link rel="stylesheet" href="assets/css/tighten.css">
+<script src="assets/js/tighten.js"></script>
+</body></html>

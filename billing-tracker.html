@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing & invoice tracker — Operations, Data &amp; AI Workflow Portfolio</title>
+<meta name="description" content="Receivables mini-app: invoices, partial payments, credit notes, aging buckets, statements, dunning emails and bank reconciliation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f4d45'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/enhance.css">
+<link rel="stylesheet" href="assets/css/show.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header data-nav></header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Project 04 · Billing administration</span>
+  <h1>Billing &amp; invoice tracker</h1>
+  <p class="lead" style="max-width:760px">An invoice log that flags overdue invoices automatically, simulates the reminder sequence, tracks days to payment, and walks through a month-end checklist. It reflects the billing follow-up handled while supervising clinic operations.</p>
+  <div class="chips" style="margin-top:.6rem"><span class="badge brand">Billing & Invoice Administrator</span><span class="badge brand">Operations Specialist</span></div>
+  <nav class="secnav" aria-label="On this page"><a href="#problem">01 Problem</a><a href="#demo">02 Live demo</a><a href="#proof">03 Proof</a><a href="#handoff">04 Handoff</a></nav>
+</div></section>
+<section class="block" id="problem"><div class="wrap">
+<div class="section-head"><div class="step-no">01</div><div><span class="eyebrow">Problem</span><h2>Unpaid invoices slip through</h2><p class="lead">Without one log and a fixed reminder rhythm, overdue invoices are noticed late and follow-up depends on memory.</p></div></div>
+<div class="grid g3"><div class="card"><h3>No single log</h3><p class="muted">Invoices tracked in different places.</p></div><div class="card"><h3>Late follow-up</h3><p class="muted">Overdue status spotted only at month end.</p></div><div class="card"><h3>Inconsistent tone</h3><p class="muted">Reminders written ad hoc each time.</p></div></div>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+<div class="section-head"><div class="step-no">02</div><div><span class="eyebrow">Live demo</span><h2>Invoice log with automatic status</h2><p class="lead">Change the “as of” date to see statuses update. Mark invoices paid, or run the reminder sequence.</p></div></div>
+<div class="panel"><div class="panel-head">📒 Invoice log <span class="demo-tag">Demo with sample data</span>
+  <span class="spacer btn-row"><label for="asof" style="margin:0">As of</label><input type="date" id="asof" value="2026-03-20" style="width:auto">
+  <button class="btn small" id="run-rem">✉ Run reminder sequence</button><button class="btn small" id="bill-reset">Reset</button></span></div>
+<div class="panel-body"><div class="kpis" id="bk"></div></div>
+<div class="table-scroll"><table id="inv"><thead><tr><th>Invoice</th><th>Client ref</th><th>Issued</th><th>Due</th><th class="num">Amount</th><th>Paid on</th><th>Status</th><th>Reminders</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="panel-body" id="rem-log" aria-live="polite"></div>
+</div></div></section>
+
+<section class="block" id="proof"><div class="wrap">
+<div class="section-head"><div class="step-no">03</div><div><span class="eyebrow">Proof</span><h2>Reminder rules and days to payment</h2></div></div>
+<div class="grid g2">
+  <div class="card"><h3>Reminder schedule</h3><table><thead><tr><th>Step</th><th>When</th><th>Tone</th></tr></thead><tbody>
+  <tr><td>Reminder 1</td><td>3 days before due</td><td>Friendly heads-up</td></tr><tr><td>Reminder 2</td><td>On due date</td><td>Payment due today</td></tr>
+  <tr><td>Reminder 3</td><td>7 days overdue</td><td>Firm, ask for payment date</td></tr><tr><td>Escalate</td><td>14+ days overdue</td><td>Hand to manager</td></tr></tbody></table></div>
+  <div class="card"><h3>Days to payment</h3><div id="dtp"></div><p class="muted" style="margin:.8rem 0 0">Days from issue date to payment date, for paid sample invoices.</p></div>
+</div></div></section>
+
+<section class="block" id="handoff"><div class="wrap">
+<div class="section-head"><div class="step-no">04</div><div><span class="eyebrow">Handoff</span><h2>Month-end checklist</h2></div></div>
+<div class="card"><ul class="check-list" id="mec">
+<li><input type="checkbox" id="m1"><label for="m1" style="font-weight:500">Reconcile all invoices issued this month against the log</label></li>
+<li><input type="checkbox" id="m2"><label for="m2" style="font-weight:500">Confirm every payment is matched to its invoice</label></li>
+<li><input type="checkbox" id="m3"><label for="m3" style="font-weight:500">List overdue invoices and confirm reminder step for each</label></li>
+<li><input type="checkbox" id="m4"><label for="m4" style="font-weight:500">Escalate invoices 14+ days overdue</label></li>
+<li><input type="checkbox" id="m5"><label for="m5" style="font-weight:500">Record days-to-paid and outstanding total for the monthly summary</label></li>
+<li><input type="checkbox" id="m6"><label for="m6" style="font-weight:500">Archive the month and start the next log</label></li>
+</ul><p class="muted" id="mec-p" style="margin:.8rem 0 0"></p></div>
+</div></section>
+
+<div class="wrap"><nav data-prevnext aria-label="Project navigation"></nav></div>
+</main>
+<footer data-footer></footer>
+
+<script>
+const SEED=[
+ {id:"INV-0301",ref:"Client A-014",issued:"2026-02-10",due:"2026-02-24",amt:180,paid:"2026-02-20"},
+ {id:"INV-0302",ref:"Client A-027",issued:"2026-02-16",due:"2026-03-02",amt:320,paid:"2026-03-01"},
+ {id:"INV-0303",ref:"Client A-031",issued:"2026-02-20",due:"2026-03-06",amt:95,paid:null},
+ {id:"INV-0304",ref:"Client A-033",issued:"2026-02-27",due:"2026-03-13",amt:240,paid:"2026-03-15"},
+ {id:"INV-0305",ref:"Client A-040",issued:"2026-03-02",due:"2026-03-16",amt:410,paid:null},
+ {id:"INV-0306",ref:"Client A-041",issued:"2026-03-05",due:"2026-03-19",amt:150,paid:null},
+ {id:"INV-0307",ref:"Client A-045",issued:"2026-03-09",due:"2026-03-23",amt:275,paid:null},
+ {id:"INV-0308",ref:"Client A-048",issued:"2026-03-12",due:"2026-03-26",amt:130,paid:"2026-03-14"},
+ {id:"INV-0309",ref:"Client A-050",issued:"2026-03-13",due:"2026-03-27",amt:360,paid:null}];
+let inv = G.store.get("showcase_invoices",null) || JSON.parse(JSON.stringify(SEED));
+const D=s=>new Date(s+"T00:00:00"), days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+function status(r,asof){ if(r.paid) return days(r.due,r.paid)>0?["Paid late","info"]:["Paid","ok"]; const od=days(r.due,asof); if(od>0) return ["Overdue "+od+"d","bad"]; if(od>=-3) return ["Due soon","warn"]; return ["Open",""];}
+function remStep(r,asof){ if(r.paid) return "—"; const od=days(r.due,asof); if(od>=14) return "Escalate"; if(od>=7) return "Reminder 3"; if(od>=0) return "Reminder 2"; if(od>=-3) return "Reminder 1"; return "—";}
+function render(){
+  const asof=document.getElementById("asof").value;
+  document.querySelector("#inv tbody").innerHTML=inv.map((r,i)=>{const [s,c]=status(r,asof);return '<tr><td>'+r.id+'</td><td>'+r.ref+'</td><td>'+r.issued+'</td><td>'+r.due+'</td><td class="num">'+G.money(r.amt)+'</td><td>'+(r.paid||"—")+'</td><td><span class="badge '+c+'">'+s+'</span></td><td>'+remStep(r,asof)+'</td><td>'+(r.paid?'<button class="btn small" data-unpay="'+i+'">Undo</button>':'<button class="btn small" data-pay="'+i+'">Mark paid</button>')+'</td></tr>';}).join("");
+  const open=inv.filter(r=>!r.paid), over=open.filter(r=>days(r.due,asof)>0), paid=inv.filter(r=>r.paid);
+  const dtp=paid.map(r=>days(r.issued,r.paid)); const avg=dtp.length?(dtp.reduce((a,b)=>a+b,0)/dtp.length).toFixed(1):"—";
+  document.getElementById("bk").innerHTML=[["Outstanding",G.money(open.reduce((a,r)=>a+r.amt,0)),open.length+" unpaid"],["Overdue",G.money(over.reduce((a,r)=>a+r.amt,0)),over.length+" invoices"],["Paid",G.money(paid.reduce((a,r)=>a+r.amt,0)),paid.length+" invoices"],["Avg days to paid",avg,"paid invoices"]].map(([l,v,s])=>'<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d muted">'+s+'</div></div>').join("");
+  const mx=Math.max(1,...dtp);
+  document.getElementById("dtp").innerHTML=paid.map(r=>{const d=days(r.issued,r.paid);return '<div style="display:grid;grid-template-columns:80px 1fr 50px;gap:.6rem;align-items:center;margin:.35rem 0;font-size:.85rem"><span>'+r.id+'</span><div class="bar"><i style="width:'+(d/mx*100)+'%"></i></div><span>'+d+' d</span></div>';}).join("");
+}
+document.getElementById("asof").addEventListener("change",render);
+document.querySelector("#inv").addEventListener("click",e=>{const p=e.target.closest("[data-pay]"),u=e.target.closest("[data-unpay]");
+  if(p){inv[+p.dataset.pay].paid=document.getElementById("asof").value;} if(u){inv[+u.dataset.unpay].paid=null;} if(p||u){G.store.set("showcase_invoices",inv);render();}});
+document.getElementById("bill-reset").onclick=()=>{inv=JSON.parse(JSON.stringify(SEED));G.store.set("showcase_invoices",inv);document.getElementById("asof").value="2026-03-20";document.getElementById("rem-log").innerHTML="";render();};
+document.getElementById("run-rem").onclick=async()=>{const asof=document.getElementById("asof").value;const log=document.getElementById("rem-log");
+  const due=inv.filter(r=>!r.paid&&remStep(r,asof)!=="—"); log.innerHTML='<h3>Reminder run — '+asof+'</h3><ul id="rl" style="padding-left:1.2rem"></ul>';
+  if(!due.length){log.innerHTML+='<p class="muted">No reminders due.</p>';return;}
+  for(const r of due){await G.sleep(G.reduced()?30:450);document.getElementById("rl").insertAdjacentHTML("beforeend",'<li style="animation:pop .3s"><b>'+remStep(r,asof)+'</b> → '+r.ref+' ('+r.id+', '+G.money(r.amt)+') <span class="badge ok">queued</span></li>');}};
+const mec=document.getElementById("mec");
+function mecp(){const b=[...mec.querySelectorAll("input")],d=b.filter(x=>x.checked).length;document.getElementById("mec-p").textContent=d+" of "+b.length+" steps done";G.store.set("showcase_mec",b.map(x=>x.checked));}
+const saved=G.store.get("showcase_mec",[]);[...mec.querySelectorAll("input")].forEach((x,i)=>x.checked=!!saved[i]);
+mec.addEventListener("change",mecp);mecp();
+render();
+</script>
+<script src="assets/js/enhance.js"></script>
+<script src="assets/js/show.js"></script>
+<link rel="stylesheet" href="assets/css/tighten.css">
+<script src="assets/js/tighten.js"></script>
+</body></html>

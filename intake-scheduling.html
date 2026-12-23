@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intake & scheduling — Operations, Data &amp; AI Workflow Portfolio</title>
+<meta name="description" content="Working intake and scheduling system: validation, conflict and buffer checks, business hours, time zones, calendar file and CRM dedupe.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f4d45'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/enhance.css">
+<link rel="stylesheet" href="assets/css/show.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header data-nav></header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Project 02 · Scheduling & CRM</span>
+  <h1>Intake &amp; scheduling pipeline</h1>
+  <p class="lead" style="max-width:760px">A working intake form books a slot on the calendar, fires the confirmation and reminder sequence, and writes the record into a CRM view. It mirrors the intake, scheduling and client-record work done in clinic operations and automated at SkyBots.ai.</p>
+  <div class="chips" style="margin-top:.6rem"><span class="badge brand">Scheduling & Intake Administrator</span><span class="badge brand">CRM & Database Administrator</span><span class="badge brand">Operations Specialist</span></div>
+  <nav class="secnav" aria-label="On this page"><a href="#problem">01 Problem</a><a href="#demo">02 Live demo</a><a href="#proof">03 Proof</a><a href="#handoff">04 Handoff</a></nav>
+</div></section>
+<section class="block" id="problem"><div class="wrap">
+<div class="section-head"><div class="step-no">01</div><div><span class="eyebrow">Problem</span><h2>Bookings by phone and message get lost</h2><p class="lead">When intake details arrive across calls, DMs and paper forms, slots get double-booked, reminders are forgotten and records are incomplete.</p></div></div>
+<div class="grid g3">
+  <div class="card"><h3>Double bookings</h3><p class="muted">Slots taken in two places at once.</p></div>
+  <div class="card"><h3>Missed reminders</h3><p class="muted">No-shows when nobody sends the reminder.</p></div>
+  <div class="card"><h3>Incomplete records</h3><p class="muted">Missing contact or consent details block follow-up.</p></div>
+</div></div></section>
+
+<section class="block" id="demo"><div class="wrap">
+<div class="section-head"><div class="step-no">02</div><div><span class="eyebrow">Live demo</span><h2>Book a sample appointment</h2><p class="lead">Fill in the form, pick a free slot and submit. Bookings are stored only in your browser.</p></div></div>
+<div class="grid" style="grid-template-columns:1fr 1.3fr" id="demo-grid">
+  <div class="panel"><div class="panel-head">📝 Intake form <span class="demo-tag spacer">Demo with sample data</span></div>
+    <form class="panel-body" id="intake" novalidate>
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="off" placeholder="e.g. Sample Client"><div class="err">Please enter a name.</div></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="name@example.com"><div class="err">Please enter a valid email.</div></div>
+      <div class="field"><label for="f-service">Service</label><select id="f-service" name="service"><option>Consultation</option><option>Follow-up appointment</option><option>Treatment session</option><option>Retail pickup</option></select></div>
+      <div class="field"><label for="f-channel">How did they reach us?</label><select id="f-channel"><option>Phone</option><option>Website form</option><option>Instagram</option><option>Facebook</option><option>AI assistant</option></select></div>
+      <div class="field"><label>Selected slot</label><div id="slot-label" class="badge">None — click a free slot on the calendar</div></div>
+      <div class="field"><label><input type="checkbox" id="f-consent" style="width:auto"> Client agreed to appointment reminders</label><div class="err">Consent is needed to send reminders.</div></div>
+      <button class="btn primary" type="submit">Book appointment</button>
+    </form></div>
+  <div class="panel"><div class="panel-head">📅 Calendar — sample week <span class="spacer muted" style="font-weight:400;font-size:.82rem">Grey = taken · Green = free · Click a free slot</span></div>
+    <div class="panel-body table-scroll" id="cal"></div></div>
+</div>
+<div class="grid g2" style="margin-top:1.2rem">
+  <div class="panel"><div class="panel-head">✉️ Confirmation &amp; reminder sequence</div><div class="panel-body" id="seq"><p class="muted">Book a slot to see the sequence.</p></div></div>
+  <div class="panel"><div class="panel-head">🗂 CRM view <span class="demo-tag spacer">Sample records</span> <button class="btn small" id="crm-reset">Reset demo data</button></div>
+    <div class="table-scroll"><table id="crm"><thead><tr><th>ID</th><th>Client</th><th>Service</th><th>Slot</th><th>Channel</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+</div></section>
+
+<section class="block" id="proof"><div class="wrap">
+<div class="section-head"><div class="step-no">03</div><div><span class="eyebrow">Proof</span><h2>Validation and record checks</h2></div></div>
+<div class="grid g3">
+  <div class="card"><h3>Required fields</h3><p class="muted">Name, valid email, a slot and reminder consent are checked before a booking is accepted.</p></div>
+  <div class="card"><h3>No double booking</h3><p class="muted">Taken slots can't be selected, and a booked slot turns taken immediately.</p></div>
+  <div class="card"><h3>Structured record</h3><p class="muted">Every booking lands with the same fields: ID, client, service, slot, channel and status.</p></div>
+</div></div></section>
+
+<section class="block" id="handoff"><div class="wrap">
+<div class="section-head"><div class="step-no">04</div><div><span class="eyebrow">Handoff</span><h2>Front-desk SOP</h2></div></div>
+<div class="card sop"><h3>SOP — Booking an intake appointment</h3><ol>
+<li>Confirm the client's name, contact details and requested service.</li>
+<li>Offer only free slots from the calendar.</li>
+<li>Ask for consent to reminders and record it.</li>
+<li>Submit the booking and check the confirmation was sent.</li>
+<li>Check the CRM record shows the correct slot and status.</li></ol>
+<p style="margin:0"><a href="sop-library.html">Full intake SOP →</a></p></div>
+</div></section>
+
+<div class="wrap"><nav data-prevnext aria-label="Project navigation"></nav></div>
+</main>
+<footer data-footer></footer>
+
+<style>@media (max-width:900px){#demo-grid{grid-template-columns:1fr!important}}
+.cal-grid{display:grid;grid-template-columns:60px repeat(5,1fr);gap:4px;min-width:480px}
+.cal-grid .h{font-size:.78rem;font-weight:700;text-align:center;color:var(--muted)}
+.slot{border:1px solid var(--line-2);border-radius:8px;padding:.4rem;font:inherit;font-size:.78rem;cursor:pointer;background:var(--ok-soft);color:var(--ok)}
+.slot.taken{background:var(--surface-2);color:#a0a4ad;cursor:not-allowed}
+.slot.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+.slot.mine{background:var(--accent);color:#fff}
+</style>
+<script>
+const DAYS=["Mon","Tue","Wed","Thu","Fri"], TIMES=["09:00","10:00","11:00","13:00","14:00","15:00","16:00"];
+const TAKEN=["Mon|10:00","Mon|14:00","Tue|09:00","Tue|15:00","Wed|11:00","Wed|13:00","Thu|10:00","Thu|16:00","Fri|09:00","Fri|14:00","Fri|15:00"];
+const SEED=[{id:"R-201",name:"Sample record A",service:"Consultation",slot:"Mon 10:00",channel:"Phone",status:"Confirmed"},
+ {id:"R-202",name:"Sample record B",service:"Treatment session",slot:"Wed 11:00",channel:"Instagram",status:"Confirmed"},
+ {id:"R-203",name:"Sample record C",service:"Follow-up appointment",slot:"Fri 14:00",channel:"AI assistant",status:"Reminder sent"}];
+let bookings = G.store.get("showcase_bookings", null) || [];
+let selected = null;
+const cal = document.getElementById("cal");
+function renderCal(){
+  let h = '<div class="cal-grid"><div></div>'+DAYS.map(d=>'<div class="h">'+d+'</div>').join("");
+  for (const t of TIMES){ h += '<div class="h" style="text-align:right;padding-top:.4rem">'+t+'</div>';
+    for (const d of DAYS){ const k=d+"|"+t; const mine = bookings.some(b=>b.slot===d+" "+t); const taken = TAKEN.includes(k)||mine;
+      h += '<button type="button" class="slot'+(taken?' taken':'')+(mine?' mine':'')+(selected===k?' sel':'')+'" data-k="'+k+'" '+(taken?'disabled':'')+' aria-label="'+d+' '+t+(taken?' taken':' free')+'">'+(mine?'Booked':taken?'Taken':'Free')+'</button>'; } }
+  cal.innerHTML = h + '</div>';
+}
+cal.addEventListener("click",e=>{const b=e.target.closest(".slot"); if(!b||b.disabled) return; selected=b.dataset.k; document.getElementById("slot-label").textContent=selected.replace("|"," "); document.getElementById("slot-label").className="badge brand"; renderCal();});
+function renderCRM(){
+  const all=[...SEED,...bookings];
+  document.querySelector("#crm tbody").innerHTML = all.map((r,i)=>'<tr'+(i>=SEED.length&&i===all.length-1?' class="new-row"':'')+'><td>'+r.id+'</td><td>'+G.esc(r.name)+'</td><td>'+r.service+'</td><td>'+r.slot+'</td><td>'+r.channel+'</td><td><span class="badge '+(r.status==="Confirmed"?"ok":"info")+'">'+r.status+'</span></td></tr>').join("");
+}
+const form = document.getElementById("intake");
+form.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const name=document.getElementById("f-name"), email=document.getElementById("f-email"), consent=document.getElementById("f-consent");
+  const bad=(el,c)=>el.closest(".field").classList.toggle("invalid",c);
+  const nBad=!name.value.trim(), eBad=!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value), cBad=!consent.checked;
+  bad(name,nBad); bad(email,eBad); bad(consent,cBad);
+  if(!selected){document.getElementById("slot-label").textContent="Please pick a free slot on the calendar"; document.getElementById("slot-label").className="badge bad";}
+  if(nBad||eBad||cBad||!selected) return;
+  const rec={id:"R-"+(204+bookings.length), name:name.value.trim(), service:document.getElementById("f-service").value, slot:selected.replace("|"," "), channel:document.getElementById("f-channel").value, status:"Confirmed"};
+  bookings.push(rec); G.store.set("showcase_bookings", bookings); selected=null;
+  document.getElementById("slot-label").textContent="None — click a free slot on the calendar"; document.getElementById("slot-label").className="badge";
+  form.reset(); renderCal(); renderCRM();
+  const steps=[["Confirmation email sent","Sent to "+G.esc(email.value)+" with date, time and what to bring."],["Calendar invite created","Slot "+rec.slot+" blocked."],["Reminder — 24 h before","Email reminder scheduled."],["Reminder — 2 h before","Short reminder scheduled."],["CRM status updated","Status set to Confirmed, record "+rec.id+"."]];
+  const seq=document.getElementById("seq"); seq.innerHTML='<ol id="seq-list" style="padding-left:1.2rem;margin:0"></ol>';
+  for(const [t,d] of steps){ await G.sleep(G.reduced()?50:600); document.getElementById("seq-list").insertAdjacentHTML("beforeend",'<li style="margin-bottom:.5rem;animation:pop .3s"><b>'+t+'</b><br><span class="muted">'+d+'</span></li>'); }
+});
+document.getElementById("crm-reset").onclick=()=>{bookings=[];G.store.set("showcase_bookings",[]);renderCal();renderCRM();document.getElementById("seq").innerHTML='<p class="muted">Book a slot to see the sequence.</p>';};
+renderCal(); renderCRM();
+</script>
+<script src="assets/js/enhance.js"></script>
+<script src="assets/js/show.js"></script>
+<link rel="stylesheet" href="assets/css/tighten.css">
+<script src="assets/js/tighten.js"></script>
+</body></html>
